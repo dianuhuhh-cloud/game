@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+#wrap { position:relative; }
+
+#canvas {
+  display:block;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  filter:saturate(0.65) brightness(0.84) contrast(1.12) hue-rotate(8deg);
+}
+
+#scanlines {
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.10) 0, rgba(0,0,0,0.10) 1px,
+    transparent 1px, transparent 3px
+  );
+  pointer-events:none;
+  z-index:10;
+}
+
+/* chromatic fringe on the very edges */
+#wrap::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(80,0,120,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 50%, rgba(0,40,100,0.06) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:11;
+}
+
+#fade {
+  position:absolute; inset:0;
+  background:#000; opacity:0;
+  pointer-events:none; z-index:80;
+  transition:opacity 0.6s ease;
+}
+#fade.on { opacity:1; pointer-events:all; }
+
+
+/* ── DIALOGUE BOX ── */
+#dlg {
+  display:none;
+  position:absolute;
+  bottom:0; left:0; right:0;
+  z-index:30;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity 0.22s ease, transform 0.22s ease;
+}
+#dlg.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+#dlg-mid {
+  background:rgba(1, 0, 4, 0.97);
+  padding:0;
+}
+
+#dlg-header {
+  display:flex;
+  align-items:center;
+  padding:10px 16px 0;
+  border-top:1px solid rgba(38,10,58,0.7);
+}
+
+#dlg-corner-tl, #dlg-corner-tr,
+#dlg-corner-bl, #dlg-corner-br {
+  font-family:'Press Start 2P', monospace;
+  font-size:7px;
+  color:rgba(38,10,58,0.8);
+  flex-shrink:0;
+}
+
+#dlg-name {
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  color:#2e0c40;
+  letter-spacing:6px;
+  flex:1;
+  text-align:center;
+  padding:0 8px;
+}
+
+#dlg-body {
+  padding:14px 22px 6px 22px;
+  margin:0 14px;
+}
+
+#dlg-text {
+  font-family:'Press Start 2P', monospace;
+  font-size:8px;
+  color:#7a5e96;
+  line-height:2.9;
+  min-height:44px;
+  white-space:pre-wrap;
+}
+
+#dlg-footer {
+  display:flex;
+  align-items:center;
+  padding:4px 16px 10px;
+}
+
+#dlg-arrow {
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  color:#1e0830;
+  flex:1;
+  text-align:right;
+  padding-right:4px;
+  animation:blink 1.3s steps(1) infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+
+/* ── LETTER ── */
+#letter-bg {
+  display:none;
+  position:absolute; inset:0;
+  background:rgba(0,0,0,0.88);
+  justify-content:center;
+  align-items:center;
+  z-index:60;
+  opacity:0;
+  transition:opacity 0.4s ease;
+}
+#letter-bg.on { display:flex; }
+#letter-bg.visible { opacity:1; }
+
+#letter-paper {
+  position:relative;
+  width:370px;
+  max-width:90%;
+  background:#0b0910;
+  border:1px solid #180e24;
+  padding:26px 26px 18px 46px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,0.9);
+}
+
+/* red margin line */
+#letter-paper::before {
+  content:'';
+  position:absolute;
+  left:38px; top:0; bottom:0;
+  width:1px;
+  background:rgba(90,20,40,0.25);
+}
+
+#letter-ruled {
+  position:absolute;
+  inset:0; left:0;
+  background:repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 27px,
+    rgba(25,10,42,0.3) 27px,
+    rgba(25,10,42,0.3) 28px
+  );
+  pointer-events:none;
+}
+
+#letter-content { position:relative; z-index:1; }
+
+#letter-date {
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  color:#1e1030;
+  text-align:right;
+  margin-bottom:18px;
+}
+
+#letter-salutation {
+  font-family:'Press Start 2P', monospace;
+  font-size:7px;
+  color:#32184a;
+  margin-bottom:14px;
+}
+
+#letter-body {
+  font-family:'Press Start 2P', monospace;
+  font-size:6px;
+  color:#3e2a58;
+  line-height:3;
+}
+#letter-body p { margin-bottom:10px; }
+
+#letter-sig {
+  font-family:'Press Start 2P', monospace;
+  font-size:6px;
+  color:#281640;
+  text-align:right;
+  margin-top:14px;
+  line-height:2.5;
+}
+#letter-note { font-size:4px; color:#180e28; }
+
+#letter-close {
+  display:block;
+  margin:16px auto 0;
+  background:none;
+  border:1px solid #180e24;
+  color:#1a0c28;
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  padding:7px 16px;
+  cursor:pointer;
+  transition:border-color 0.2s, color 0.2s;
+}
+#letter-close:hover { border-color:#3a1a60; color:#3a1a60; }
+
+
+/* ── NARRATIVE ── */
+#narrative {
+  display:none;
+  position:absolute; inset:0;
+  background:#000;
+  justify-content:center;
+  align-items:center;
+  z-index:90;
+}
+#narrative.on { display:flex; }
+
+#narrative-inner {
+  text-align:center;
+  padding:40px;
+  max-width:520px;
+  width:100%;
+}
+
+#narrative-text {
+  font-family:'Press Start 2P', monospace;
+  font-size:9px;
+  color:#3a2050;
+  line-height:3.2;
+  min-height:60px;
+  white-space:pre-wrap;
+  opacity:0;
+  transition:opacity 0.7s ease;
+}
+#narrative-text.show { opacity:1; }
+
+#narrative-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+  margin-top:44px;
+}
+
+#narrative-hint {
+  font-family:'Press Start 2P', monospace;
+  font-size:6px;
+  color:#160c24;
+  animation:blink 1.4s steps(1) infinite;
+}
+
+#narrative-skip {
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  color:#160c24;
+  background:none;
+  border:none;
+  cursor:pointer;
+  letter-spacing:1px;
+  opacity:0.5;
+  transition:opacity 0.2s;
+}
+#narrative-skip:hover { opacity:1; }
+
+
+/* ── INTRO ── */
+#intro {
+  display:none;
+  position:absolute; inset:0;
+  background:#000;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+#intro.on { display:flex; }
+
+#intro-scan {
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.28) 0, rgba(0,0,0,0.28) 1px,
+    transparent 1px, transparent 4px
+  );
+  pointer-events:none;
+}
+
+#intro-box { position:relative; text-align:center; }
+
+#intro-title {
+  font-family:'Press Start 2P', monospace;
+  font-size:40px;
+  color:#130022;
+  letter-spacing:20px;
+  margin-bottom:14px;
+  animation:titleshift 7s ease-in-out infinite;
+}
+@keyframes titleshift {
+  0%,88%,100% { color:#130022; text-shadow:none; }
+  90% { color:#1c0032; text-shadow:2px 0 0 rgba(60,0,90,0.3); transform:skewX(-0.5deg); }
+  92% { color:#0d0018; transform:skewX(0); }
+  94% { color:#1c0032; }
+}
+
+#intro-years {
+  font-family:'Press Start 2P', monospace;
+  font-size:7px;
+  color:#130022;
+  letter-spacing:5px;
+  margin-bottom:28px;
+}
+#intro-dots {
+  font-family:'Press Start 2P', monospace;
+  font-size:7px;
+  color:#0c0018;
+  letter-spacing:4px;
+  margin-bottom:36px;
+}
+#intro-warn {
+  font-family:'Press Start 2P', monospace;
+  font-size:5px;
+  color:#100020;
+  margin-bottom:32px;
+  letter-spacing:1px;
+}
+#intro-btn {
+  font-family:'Press Start 2P', monospace;
+  font-size:8px;
+  color:#1c0035;
+  background:none; border:none;
+  cursor:pointer; letter-spacing:3px;
+  animation:blink 1.5s steps(1) infinite;
+}
+#intro-btn:hover { color:#4010a0; animation:none; }

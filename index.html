@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Chaima</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="wrap">
+
+    <canvas id="canvas"></canvas>
+    <div id="scanlines"></div>
+    <div id="fade"></div>
+
+    <div id="dlg">
+      <div id="dlg-mid">
+        <div id="dlg-header">
+          <span id="dlg-corner-tl">┌</span>
+          <span id="dlg-name">chaima</span>
+          <span id="dlg-corner-tr">┐</span>
+        </div>
+        <div id="dlg-body">
+          <div id="dlg-text"></div>
+        </div>
+        <div id="dlg-footer">
+          <span id="dlg-corner-bl">└</span>
+          <span id="dlg-arrow">▼</span>
+          <span id="dlg-corner-br">┘</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="letter-bg">
+      <div id="letter-paper">
+        <div id="letter-ruled"></div>
+        <div id="letter-content">
+          <div id="letter-date">sometime in october</div>
+          <div id="letter-salutation">ismail,</div>
+          <div id="letter-body">
+            <p>we've never actually talked. not even once. you said "excuse me" to someone near me in the hallway last month and i counted that for a second before i stopped counting it.</p>
+            <p>but last week you mentioned attack on titan to asma and i heard you from across the room and i almost said something. i had the words ready. i didn't say them.</p>
+            <p>i don't really feel comfortable around most people lately. it's hard to explain without explaining too much. but something about you makes the room feel like a normal size. you don't look at people like you're measuring them. i noticed that.</p>
+            <p>you're with chahed and she's lovely and that's not what this is. i'm not sure what this is. i think it's just — you reminded me that some things are still simple. that some people are genuinely good without performing it.</p>
+            <p>i needed to remember that. more than i knew.</p>
+          </div>
+          <div id="letter-sig">— chaima<br><span id="letter-note">(back row. window seat. the one who almost said something.)</span></div>
+        </div>
+        <button id="letter-close" onclick="closeLetter()">[ close ]</button>
+      </div>
+    </div>
+
+    <div id="narrative">
+      <div id="narrative-inner">
+        <div id="narrative-text"></div>
+        <div id="narrative-controls">
+          <div id="narrative-hint">▼  continue</div>
+          <button id="narrative-skip" onclick="skipNarrative()">skip ›</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="intro">
+      <div id="intro-scan"></div>
+      <div id="intro-box">
+        <div id="intro-title">CHAIMA</div>
+        <div id="intro-years">july  2019</div>
+        <div id="intro-dots">·  ·  ·</div>
+        <div id="intro-warn">[ sensitive content · trauma · mature themes ]</div>
+        <button id="intro-btn" onclick="beginNarrative()">▶  enter</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
