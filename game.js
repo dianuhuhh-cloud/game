@@ -62,7 +62,7 @@ const ROOMS = {
           "i counted it later.",
           "sitting right here, on this floor.",
           "shoes still on.",
-          "i kept thinking —\neight hours is nothing.",
+          "i kept thinking \neight hours is nothing.",
           "people lose eight hours to sleep.",
           "to school. to a bad film.",
           "it felt like something\nthat doesn't have a number.",
@@ -131,7 +131,7 @@ const ROOMS = {
         lines:[
           "i found a word for it.\nfinally.",
           "zuhri.",
-          "in north african folklore —\nalgerian too —\na zuhri is a child believed\nto carry something in their blood.",
+          "in north african folklore\nalgerian too \na zuhri is a child believed\nto carry something in their blood.",
           "djinn-touched. rare.",
           "people take them\nto find buried treasure.\nthe ritual needs the child.\nneeds their blood.",
           "one of the signs\nis the zouhri line.",
